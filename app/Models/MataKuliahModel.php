@@ -21,12 +21,12 @@ class MataKuliahModel extends Model
         parent::boot();
 
         static::creating(function ($model){
-            if(empty($model->{$model->geyKeyName()})){
-                $model->{$model->getKeyName()} = (string)Str::uuid();
+            if(empty($model->{$model->getKeyName()})){
+                $model->{$model->getKeyName()} = (string) Str::uuid();
             }
         });
     }
     public function getAllMk(){
-
+        return $this->all();
     }
 }
